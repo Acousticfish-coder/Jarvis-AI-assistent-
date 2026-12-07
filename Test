@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JARVIS Microphone Test</title>
+<style>
+body {
+    background: #020b16;
+    color: #43dfff;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    padding: 30px 15px;
+}
+button {
+    background: #06365a;
+    color: #43dfff;
+    border: 1px solid #00cfff;
+    padding: 18px 30px;
+    border-radius: 8px;
+    font-size: 17px;
+    margin: 25px;
+}
+#result {
+    margin-top: 25px;
+    font-size: 20px;
+}
+#status {
+    color: #36ffb0;
+}
+</style>
+</head>
+<body>
+
+<h1>J.A.R.V.I.S.</h1>
+<p>VOICE RECOGNITION TEST</p>
+
+<button onclick="startListening()">🎙️ START LISTENING</button>
+
+<p id="status">SYSTEM STANDBY</p>
+<div id="result">Wacht op spraak...</div>
+
+<script>
+const SpeechRecognition =
+    window.SpeechRecognition ||
+    window.webkitSpeechRecognition;
+
+function startListening() {
+    if (!SpeechRecognition) {
+        document.getElementById("status").textContent =
+            "SPRAAKHERKENNING NIET BESCHIKBAAR";
+        return;
+    }
+
+    const recognition = new SpeechRecognition();
+    recognition.lang = "nl-NL";
+    recognition.continuous = false;
+    recognition.interimResults = false;
+
+    document.getElementById("status").textContent =
+        "IK LUISTER...";
+
+    recognition.onresult = function(event) {
+        document.getElementById("result").textContent =
+            event.results[0][0].transcript;
+
+        document.getElementById("status").textContent =
+            "SPRAAK HERKEND";
+    };
+
+    recognition.onerror = function(event) {
+        document.getElementById("status").textContent =
+            "FOUT: " + event.error;
+    };
+
+    recognition.onend = function() {
+        console.log("Luistersessie beëindigd");
+    };
+
+    recognition.start();
+}
+</script>
+
+</body>
+</html>
